@@ -1,29 +1,38 @@
-
 <!DOCTYPE html>
 <html lang="fr">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Mon suivi — Meylan HB 26-27</title>
-<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Sans:wght@300;400;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Sans:ital,wght@0,300;0,400;0,600;1,300&display=swap" rel="stylesheet">
 <style>
-:root{--rouge:#E8001D;--noir:#0D0D0D;--blanc:#F5F2EC;--gris:#1A1A1A;--muted:#9A9A9A;--accent:#FFD100;--bleu:#4A9FFF;--ins:#e53935;--opt:#fb8c00;--cor:#43a047}
+:root{
+  --rouge:#E8001D;--noir:#0D0D0D;--blanc:#F5F2EC;--gris:#1A1A1A;--gris-mid:#2E2E2E;
+  --accent:#FFD100;--texte-doux:#9A9A9A;--bleu:#4A9FFF;
+  --muted:#9A9A9A;--ins:#e53935;--opt:#fb8c00;--cor:#43a047;
+}
 *{margin:0;padding:0;box-sizing:border-box}
-body{background:var(--noir);color:var(--blanc);font-family:'DM Sans',sans-serif;min-height:100vh}
-.stripe{height:4px;background:linear-gradient(90deg,var(--rouge),var(--accent),var(--rouge))}
-header{padding:1.5rem 2rem;display:flex;align-items:center;gap:1.2rem;border-bottom:1px solid #222}
-header img{width:60px;height:60px;border-radius:4px}
-header h1{font-family:'Bebas Neue',sans-serif;font-size:1.5rem;letter-spacing:3px;line-height:1}
-header p{font-size:.7rem;color:var(--muted);letter-spacing:2px;text-transform:uppercase;margin-top:4px}
+body{background:var(--noir);color:var(--blanc);font-family:'DM Sans',sans-serif;min-height:100vh;overflow-x:hidden}
+
+.top-stripe,.bottom-stripe{height:4px;background:linear-gradient(90deg,var(--rouge) 0%,var(--accent) 50%,var(--rouge) 100%)}
+
+/* HEADER */
+header{padding:2.5rem 3rem 2rem;display:flex;align-items:center;gap:1.5rem;border-bottom:1px solid #222}
+.logo-badge{width:75px;height:75px;border-radius:4px;flex-shrink:0;object-fit:contain}
+.header-text h1{font-family:'Bebas Neue',sans-serif;font-size:1.6rem;letter-spacing:3px;line-height:1}
+.header-text p{font-size:.72rem;color:var(--texte-doux);letter-spacing:2px;text-transform:uppercase;margin-top:4px}
 #logout{margin-left:auto;background:none;border:1px solid #ffffff;color:#ffffff;font:inherit;font-size:.68rem;letter-spacing:1.5px;text-transform:uppercase;padding:7px 14px;border-radius:2px;cursor:pointer;display:none}
 #logout:hover{border-color:#ff0000;color:#ff0000}
-.hero h2 {font-family: 'Bebas Neue', sans-serif;font-size: clamp(2.8rem, 6vw, 5rem);letter-spacing: 4px;line-height: 1;color: var(--blanc);}
-.hero h2 span {color: var(--bleu);}
-.hero-label {font-size: 0.65rem;letter-spacing: 3px;text-transform: uppercase;color: var(--bleu);margin-bottom: 1rem;}
+
+/* HERO (commun connexion + espace perso) */
+.hero{position:relative;overflow:hidden}
+.hero-label{font-size:.65rem;letter-spacing:3px;text-transform:uppercase;color:var(--bleu);margin-bottom:1rem}
+.hero h2{font-family:'Bebas Neue',sans-serif;font-size:clamp(2.8rem,6vw,5rem);letter-spacing:4px;line-height:1;color:var(--blanc)}
+.hero h2 span{color:var(--bleu)}
+.hero-sub{margin-top:1rem;font-size:.85rem;color:var(--texte-doux);font-weight:300;max-width:480px;line-height:1.6}
+
 /* LOGIN */
 #login{max-width:680px;margin:5rem auto;padding:0 1.5rem}
-#login h2{font-family:'Bebas Neue',sans-serif;font-size:2.8rem;letter-spacing:4px;line-height:1}
-#login h2 span{color:var(--bleu)}
 #login p.sub{font-size:.8rem;color:var(--muted);margin:.8rem 0 1.8rem;font-weight:300;line-height:1.6}
 label{display:block;font-size:.62rem;letter-spacing:2px;text-transform:uppercase;color:var(--muted);margin-bottom:6px}
 input{width:100%;background:var(--gris);border:1px solid #2a2a2a;border-radius:2px;padding:11px 14px;font:inherit;font-size:.85rem;color:var(--blanc);outline:none;margin-bottom:1.1rem}
@@ -31,46 +40,96 @@ input:focus{border-color:var(--bleu)}
 button.go{width:100%;background:var(--rouge);border:none;color:#fff;font:inherit;font-weight:600;font-size:.75rem;letter-spacing:2px;text-transform:uppercase;padding:13px;border-radius:2px;cursor:pointer}
 button.go:hover{opacity:.9}
 #err{color:var(--ins);font-size:.75rem;min-height:1.2rem;margin-top:.9rem}
-/* APP */
-#app{display:none;max-width:1400px;margin:0 auto;padding:2rem 1.5rem 3rem}
-.hello{font-family:'Bebas Neue',sans-serif;font-size:clamp(2rem,6vw,3.4rem);letter-spacing:3px;line-height:1}
-.hello span{color:var(--bleu)}
-.stats{display:flex;gap:1px;background:#1a1a1a;margin:1.8rem 0}
-.stat{flex:1;background:var(--gris);padding:1rem 1.2rem}
-.stat b{display:block;font-family:'Bebas Neue',sans-serif;font-size:1.8rem;letter-spacing:2px;font-weight:400}
-.stat small{font-size:.58rem;letter-spacing:2px;text-transform:uppercase;color:var(--muted)}
-.row{border-bottom:1px solid #181818;cursor:pointer}
-.row:hover{background:#131313}
-.sum{display:grid;grid-template-columns:60px 1fr 90px 30px;gap:1rem;align-items:center;padding:1.1rem 0}
+
+/* ── ESPACE PERSONNEL ── */
+#app{display:none}
+.app-hero{padding:4rem 3rem 3rem;position:relative;overflow:hidden}
+.app-hero::before{
+  content:'ARBITRAGE';position:absolute;right:-1rem;top:50%;transform:translateY(-50%);
+  font-family:'Bebas Neue',sans-serif;font-size:12rem;color:rgba(255,255,255,.03);
+  pointer-events:none;letter-spacing:4px;white-space:nowrap;
+}
+.app-hero .hero-label{font-size:.65rem;letter-spacing:3px;text-transform:uppercase;color:var(--bleu);margin-bottom:1rem}
+.app-hero h2{font-family:'Bebas Neue',sans-serif;font-size:clamp(2.8rem,6vw,5rem);letter-spacing:4px;line-height:1}
+.app-hero h2 span{color:var(--bleu)}
+.app-hero .hero-sub{margin-top:1rem;font-size:.85rem;color:var(--texte-doux);font-weight:300;max-width:480px;line-height:1.6}
+
+.section-title{padding:0 3rem 1.2rem;font-size:.65rem;letter-spacing:3px;text-transform:uppercase;color:var(--texte-doux);border-bottom:1px solid #222;margin-bottom:2rem}
+
+/* Profil : carte + stats */
+.profile-zone{padding:0 3rem;display:grid;grid-template-columns:240px 1fr;gap:1.2rem;margin-bottom:3rem;align-items:stretch}
+
+.person{background:var(--gris);border:1px solid #222;display:flex;flex-direction:column;position:relative;overflow:hidden;transition:background .2s}
+.person::after{content:'';position:absolute;left:0;top:0;width:3px;height:100%;background:var(--bleu);transform:scaleY(0);transform-origin:bottom;transition:transform .3s ease}
+.person:hover{background:var(--gris-mid)}
+.person:hover::after,.person.lead::after{transform:scaleY(1)}
+.person-photo{aspect-ratio:1/1;background:#252525;overflow:hidden;display:flex;align-items:center;justify-content:center}
+.person-photo img{width:100%;height:100%;object-fit:cover;object-position:center 20%;display:block}
+.person-photo .initiales{font-family:'Bebas Neue',sans-serif;font-size:4rem;letter-spacing:4px;color:var(--bleu);opacity:.6}
+.person-info{padding:1.2rem 1.4rem 1.5rem}
+.person-name{font-family:'Bebas Neue',sans-serif;font-size:1.15rem;letter-spacing:2px;line-height:1.1}
+.person-grade{font-size:.75rem;color:var(--texte-doux);font-weight:300;line-height:1.5;margin-top:.3rem}
+.person.lead .person-grade{color:var(--bleu)}
+
+.stats{display:grid;grid-template-columns:1fr;gap:1.2rem}
+.stat{background:var(--gris);border:1px solid #222;padding:1.4rem 1.6rem;display:flex;flex-direction:column;justify-content:center;position:relative;overflow:hidden;transition:background .2s}
+.stat::after{content:'';position:absolute;left:0;top:0;width:3px;height:100%;background:var(--bleu);transform:scaleY(0);transform-origin:bottom;transition:transform .3s ease}
+.stat:hover{background:var(--gris-mid)}
+.stat:hover::after{transform:scaleY(1)}
+.stat b{display:block;font-family:'Bebas Neue',sans-serif;font-size:2.4rem;letter-spacing:3px;font-weight:400;line-height:1.1}
+.stat small{font-size:.65rem;letter-spacing:3px;text-transform:uppercase;color:var(--texte-doux);margin-top:.3rem}
+
+/* Liste des suivis */
+.suivis{margin:0 3rem 3rem;background:var(--gris);border:1px solid #222}
+.row{border-bottom:1px solid #222;cursor:pointer;transition:background .2s}
+.row:last-child{border-bottom:none}
+.row:hover{background:var(--gris-mid)}
+.sum{display:grid;grid-template-columns:60px 1fr 110px 30px;gap:1rem;align-items:center;padding:1.2rem 1.5rem}
 .date{text-align:center;font-size:.62rem;color:var(--muted)}
-.date strong{display:block;font-family:'Bebas Neue',sans-serif;font-size:1.1rem;color:var(--blanc);font-weight:400;letter-spacing:1px}
-.rencontre{font-size:.85rem;font-weight:600}
-.meta{font-size:.68rem;color:var(--muted);margin-top:3px}
-.dom{font-family:'Bebas Neue',sans-serif;font-size:1.2rem;letter-spacing:1px;text-align:center}
-.arrow{color:#333;transition:transform .2s;text-align:center}
+.date strong{display:block;font-family:'Bebas Neue',sans-serif;font-size:1.2rem;color:var(--blanc);font-weight:400;letter-spacing:2px}
+.rencontre{font-family:'Bebas Neue',sans-serif;font-size:1.15rem;letter-spacing:2px;line-height:1.1}
+.meta{font-size:.72rem;color:var(--texte-doux);font-weight:300;margin-top:4px}
+.dom{font-family:'Bebas Neue',sans-serif;font-size:1.2rem;letter-spacing:2px;text-align:center}
+.arrow{color:#444;transition:transform .2s;text-align:center}
+.row.open{background:var(--gris-mid)}
 .row.open .arrow{transform:rotate(180deg);color:var(--bleu)}
-.detail{display:none;background:#0e0e0e;padding:1.2rem;margin-bottom:.5rem}
+.detail{display:none;background:#111;padding:1.4rem 1.5rem;cursor:default;border-top:1px solid #222}
 .row.open .detail{display:block}
-.crit{display:flex;justify-content:space-between;align-items:center;gap:.6rem;padding:5px 0;font-size:.74rem;color:#888;border-bottom:1px solid #151515}
-.tag{font-size:.6rem;letter-spacing:1px;text-transform:uppercase;padding:2px 8px;border-radius:2px;white-space:nowrap;border:1px solid}
+.crit{display:flex;justify-content:space-between;align-items:center;gap:.6rem;padding:6px 0;font-size:.76rem;color:#888;border-bottom:1px solid #1c1c1c}
+.tag{font-size:.6rem;letter-spacing:1.5px;text-transform:uppercase;padding:3px 8px;border-radius:2px;white-space:nowrap;border:1px solid}
 .t-ins{color:var(--ins);background:rgba(229,57,53,.12);border-color:rgba(229,57,53,.25)}
 .t-opt{color:var(--opt);background:rgba(251,140,0,.12);border-color:rgba(251,140,0,.25)}
 .t-cor{color:var(--cor);background:rgba(67,160,71,.12);border-color:rgba(67,160,71,.25)}
-.t-tres{color:var(--bleu);background:rgba(74,159,255,.12);border-color:rgba(74,159,255,.25)}
+.t-tres{color:var(--bleu);background:rgba(74,159,255,.12);border-color:rgba(74,159,255,.3)}
 .t-nr{color:#555;border-color:#2a2a2a}
-.d-title{font-size:.58rem;letter-spacing:2px;text-transform:uppercase;color:#555;margin:1.2rem 0 .6rem}
+.d-title{font-size:.65rem;letter-spacing:3px;text-transform:uppercase;color:var(--texte-doux);margin:1.4rem 0 .7rem}
 .d-title:first-child{margin-top:0}
-.comment{font-size:.78rem;color:var(--muted);line-height:1.7;font-style:italic;font-weight:300}
+.comment{font-size:.8rem;color:var(--texte-doux);line-height:1.7;font-style:italic;font-weight:300}
 .empty{padding:3rem 0;text-align:center;color:#555;font-size:.8rem}
 .c-ins{color:var(--ins)}.c-opt{color:var(--opt)}.c-cor{color:var(--cor)}.c-tres{color:var(--bleu)}
-@media(max-width:600px){.sum{grid-template-columns:50px 1fr 70px 20px}header{padding:1rem}}
+
+/* FOOTER */
+footer{margin-top:3rem;padding:1.5rem 3rem;border-top:1px solid #222;display:flex;align-items:center;justify-content:space-between}
+footer p{font-size:.68rem;color:var(--texte-doux);letter-spacing:1px}
+
+@media(max-width:700px){
+  header,footer,.app-hero,.section-title{padding-left:1.2rem;padding-right:1.2rem}
+  .app-hero::before{display:none}
+  .profile-zone{grid-template-columns:1fr;padding:0 1.2rem}
+  .person{max-width:260px}
+  .suivis{margin:0 1.2rem 2rem}
+  .sum{grid-template-columns:50px 1fr 80px 20px;padding:1rem}
+  .detail{padding:1.2rem 1rem}
+}
 </style>
 </head>
 <body>
-<div class="stripe"></div>
+
+<div class="top-stripe"></div>
+
 <header>
-  <img src="MHB_logo.png" alt="">
-  <div><h1>Suivi Pédagogique</h1><p>Meylan Handball · Arbitrage · Saison 26-27</p></div>
+  <img class="logo-badge" src="MHB_logo.png" alt="">
+  <div class="header-text"><h1>Suivi Pédagogique</h1><p>Meylan Handball · Arbitrage · Saison 26-27</p></div>
   <button id="logout" onclick="logout()">Déconnexion</button>
 </header>
 
@@ -98,24 +157,30 @@ button.go:hover{opacity:.9}
 //    id     : identifiant saisi par l'arbitre (insensible à la casse)
 //    mdp    : mot de passe (sensible à la casse)
 //    arbitre: nom EXACT tel qu'écrit dans ja1 / ja2 des suivis
+//    photo  : nom du fichier dans espace-suivis/photos/ ("" = initiales)
+//    grade  : texte affiché sous le nom sur la carte
 // ═════════════════════════════════════════════════════
+const PHOTOS_URL = "https://5138021.github.io/espace-suivis/photos/";
+const T3 = "Juge Arbitre Jeune Territorial T3";
+const CLUB = "Juge Arbitre Jeune Club";
+
 const COMPTES = [
-  { id: "augustin.mavraganis",   mdp: "19012011",        arbitre: "Augustin Mavraganis" },
-  { id: "eden.maujean",          mdp: "08082014",        arbitre: "Eden Maujean" },
-  { id: "elena.lucatelli",       mdp: "06092012",        arbitre: "Elena Lucatelli" },
-  { id: "elikya.mulomba",        mdp: "27012010",        arbitre: "Elikya Mulomba" },
-  { id: "eliott.maujean",        mdp: "23052017",        arbitre: "Eliott Maujean" },
-  { id: "ilona.tour",            mdp: "23012012",        arbitre: "Ilona Tour" },
-  { id: "kylian.tour",           mdp: "23122010",        arbitre: "Kylian Tour" },
-  { id: "mallo.pinto",           mdp: "",                arbitre: "Mallo Pinto" },
-  { id: "maxime.cournede",       mdp: "13032015",        arbitre: "Maxime Cournede" },
-  { id: "meloe.goleret",         mdp: "14092010",        arbitre: "Meloe Goleret" },
-  { id: "nathan.cournede",       mdp: "13032015",        arbitre: "Nathan Cournede" },
-  { id: "tim.tour",              mdp: "02092014",        arbitre: "Tim Tour" },
-  { id: "nathan.coynet",         mdp: "21092013",        arbitre: "Nathan Coynet" },
-  { id: "lucas.mignot",          mdp: "28022012",        arbitre: "Lucas Mignot" },
-  { id: "louis.filippi",         mdp: "28082012",        arbitre: "Louis Filippi" },
-  { id: "jens.morlot",           mdp: "04082013",        arbitre: "Jens Morlot" },
+  { id: "augustin.mavraganis", mdp: "19012011", arbitre: "Augustin Mavraganis", photo: "Augustin Mavraganis.jpg", grade: T3 },
+  { id: "eden.maujean",        mdp: "08082014", arbitre: "Eden Maujean",        photo: "chrome_screenshot_3 sept. 2024 21_36_29 GMT+02_00.png", grade: CLUB },
+  { id: "elena.lucatelli",     mdp: "06092012", arbitre: "Elena Lucatelli",     photo: "1693921848069..jpg", grade: T3 },
+  { id: "elikya.mulomba",      mdp: "27012010", arbitre: "Elikya Mulomba",      photo: "Elikya_MULOMBA.jpeg", grade: CLUB },
+  { id: "eliott.maujean",      mdp: "23052017", arbitre: "Eliott Maujean",      photo: "Eliott_MAUJEAN.jpg", grade: CLUB },
+  { id: "ilona.tour",          mdp: "23012012", arbitre: "Ilona Tour",          photo: "Ilona_TOUR.jpg", grade: T3 },
+  { id: "kylian.tour",         mdp: "23122010", arbitre: "Kylian Tour",         photo: "Kylian_TOUR.jpg", grade: T3 },
+  { id: "mallo.pinto",         mdp: "",         arbitre: "Mallo Pinto",         photo: "", grade: "Juge Arbitre Jeune" },
+  { id: "maxime.cournede",     mdp: "13032015", arbitre: "Maxime Cournede",     photo: "IMG_1518.jpg", grade: CLUB },
+  { id: "meloe.goleret",       mdp: "14092010", arbitre: "Meloe Goleret",       photo: "Meloe_GOLERET.jpg", grade: CLUB },
+  { id: "nathan.cournede",     mdp: "13032015", arbitre: "Nathan Cournede",     photo: "Nathan_COURNEDE.jpeg", grade: CLUB },
+  { id: "tim.tour",            mdp: "02092014", arbitre: "Tim Tour",            photo: "1000084110.jpg", grade: CLUB },
+  { id: "nathan.coynet",       mdp: "21092013", arbitre: "Nathan Coynet",       photo: "Nathan_COYNET.jpg", grade: CLUB },
+  { id: "lucas.mignot",        mdp: "28022012", arbitre: "Lucas Mignot",        photo: "IMG_0097.png", grade: CLUB },
+  { id: "louis.filippi",       mdp: "28082012", arbitre: "Louis Filippi",       photo: "Louis-FILIPPI.jpg", grade: CLUB },
+  { id: "jens.morlot",         mdp: "04082013", arbitre: "Jens Morlot",         photo: "Jen_MORLOT.jpg", grade: CLUB },
 ];
 
 // ═════════════════════════════════════════════════════
@@ -168,6 +233,14 @@ function dominant(evals){
 function montant(r){ const c=(r.match(/^(\S+)/)||[])[1]; return MONTANTS_CATEGORIE[c] ?? MONTANTS_CATEGORIE.default; }
 const euros = v => v.toFixed(2).replace('.',',').replace(',00','') + ' €';
 
+// Si la photo ne charge pas, on affiche les initiales à la place
+function photoFallback(img){
+  const d = document.createElement('div');
+  d.className = 'initiales';
+  d.textContent = img.dataset.initiales || '';
+  img.replaceWith(d);
+}
+
 async function login(){
   const id = $('u').value.trim().toLowerCase(), mdp = $('p').value;
   const compte = COMPTES.find(c => c.id.toLowerCase() === id && c.mdp === mdp);
@@ -216,15 +289,48 @@ function show(compte){
     </div>`;
   }).join('');
 
+  // Carte profil (même design que la page Commission)
+  const initiales = nom.split(' ').map(x => x[0]).join('').toUpperCase();
+  const photo = compte.photo
+    ? `<img src="${PHOTOS_URL + encodeURIComponent(compte.photo)}" alt="${esc(nom)}" data-initiales="${esc(initiales)}" onerror="photoFallback(this)">`
+    : `<div class="initiales">${esc(initiales)}</div>`;
+  const prenom = nom.split(' ')[0];
+  const nomFamille = nom.split(' ').slice(1).join(' ');
+
   $('app').innerHTML = `
-    <div class="hello">Salut <span>${esc(nom.split(' ')[0])}</span></div>
-    <div class="stats">
-      <div class="stat"><b>${mes.length}</b><small>Matchs suivis</small></div>
-      <div class="stat"><b class="${txtCls(dom)}">${SHORT[dom] || '—'}</b><small>Note dominante</small></div>
-      <div class="stat"><b style="color:var(--accent)">${euros(total)}</b><small>Bons d'achat cumulés</small></div>
+    <section class="app-hero">
+      <p class="hero-label">Mon espace · Saison 26-27</p>
+      <h2>Salut <span>${esc(prenom)}</span></h2>
+      <p class="hero-sub">Retrouve ici tous tes suivis d'arbitrage, tes points à travailler et tes bons d'achat.</p>
+    </section>
+
+    <p class="section-title">Mon profil</p>
+    <div class="profile-zone">
+      <div class="person lead">
+        <div class="person-photo">${photo}</div>
+        <div class="person-info">
+          <div class="person-name">${esc(prenom)} ${esc(nomFamille.toUpperCase())}</div>
+          <div class="person-grade">${esc(compte.grade || 'Juge Arbitre Jeune')}</div>
+        </div>
+      </div>
+      <div class="stats">
+        <div class="stat"><b>${mes.length}</b><small>Matchs suivis</small></div>
+        <div class="stat"><b class="${txtCls(dom)}">${SHORT[dom] || '—'}</b><small>Note dominante</small></div>
+        <div class="stat"><b style="color:var(--accent)">${euros(total)}</b><small>Bons d'achat cumulés</small></div>
+      </div>
     </div>
-    ${rows || '<div class="empty">Aucun suivi enregistré pour le moment.</div>'}`;
+
+    <p class="section-title">Mes suivis</p>
+    <div class="suivis">
+      ${rows || '<div class="empty">Aucun suivi enregistré pour le moment.</div>'}
+    </div>
+
+    <footer>
+      <p>© 2026-2027 Meylan Handball · Commission d'Arbitrage</p>
+    </footer>
+    <div class="bottom-stripe"></div>`;
   $('login').style.display = 'none'; $('app').style.display = 'block'; $('logout').style.display = 'block';
+  window.scrollTo(0, 0);
 }
 
 // Reconnexion automatique pendant la session du navigateur
